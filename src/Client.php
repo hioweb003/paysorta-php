@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Hiotech\PaysortaPhp;
 
@@ -39,7 +40,7 @@ class Client
             'headers' => [
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
-                 'Authorization' => 'Bearer ' . $apiSecret,
+                'Authorization' => 'Bearer ' . $apiSecret,
             ],
         ]);
     }

@@ -31,6 +31,7 @@ class Request implements RequestInterface
      */
     public function __construct(
         string $method,
+        #[\SensitiveParameter]
         $uri,
         array $headers = [],
         $body = null,
@@ -146,11 +147,16 @@ class Request implements RequestInterface
 
         Uri::assertValidHost($host);
 
+        // A Uri has already raised the deprecation for its own host.
+        if (!$uri instanceof Uri) {
+            Uri::deprecateNonAsciiHost($host);
+        }
+
         if (($port = $uri->getPort()) !== null) {
             $host .= ':'.$port;
         }
 
-        $this->assertValue($host);
+        $this->assertValue('Host', $host);
 
         return $host;
     }
